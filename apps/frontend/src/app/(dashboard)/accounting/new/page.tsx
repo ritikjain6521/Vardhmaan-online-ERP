@@ -41,7 +41,7 @@ export default function NewTransactionPage() {
   const router = useRouter();
 
   const form = useForm<z.infer<typeof transactionSchema>>({
-    resolver: zodResolver(transactionSchema),
+    resolver: zodResolver(transactionSchema) as any,
     defaultValues: {
       type: "Income",
       category: "",

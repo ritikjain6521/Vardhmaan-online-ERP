@@ -13,6 +13,8 @@ import {
   Layers,
   Receipt,
   BarChart2,
+  BookOpen,
+  Banknote,
 } from "lucide-react";
 import { useSettingsStore } from "@/store/settingsStore";
 import { useAuthStore } from "@/store/authStore";
@@ -23,10 +25,12 @@ const allNavItems = [
   { name: "Customers",        href: "/customers",  icon: Users,           alwaysShow: true },
   { name: "Gov Services",     href: "/services",   icon: FileText,        alwaysShow: true },
   { name: "Accounting",       href: "/accounting", icon: CreditCard,      alwaysShow: true },
+  { name: "Borrows (Udhaar)", href: "/borrows",    icon: Banknote,        alwaysShow: true },
   { name: "Billing",          href: "/billing",    icon: Receipt,         alwaysShow: true },
   { name: "Employees",        href: "/employees",  icon: Briefcase,       alwaysShow: true },
   { name: "Task Management",  href: "/tasks",      icon: Layers,          alwaysShow: false, settingKey: "taskManagementEnabled" },
   { name: "Reports",          href: "/reports",    icon: BarChart2,       alwaysShow: true },
+  { name: "Guidebook",        href: "/guidebook",  icon: BookOpen,        alwaysShow: true },
   { name: "Settings",         href: "/settings",   icon: Settings,        alwaysShow: true },
 ];
 
@@ -79,16 +83,25 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="p-4 border-t">
+      <div className="p-4 border-t space-y-4">
         <div className="flex items-center gap-3">
           <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
             {initials}
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-medium truncate">{user?.name || "Super Admin"}</p>
             <p className="text-xs text-muted-foreground truncate">{user?.email || "admin@vardhman.com"}</p>
           </div>
         </div>
+        <button
+          onClick={() => {
+            useAuthStore.getState().logout();
+            window.location.href = '/login';
+          }}
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-md transition-colors"
+        >
+          Logout
+        </button>
       </div>
     </aside>
   );

@@ -26,11 +26,13 @@ const staggerContainer = {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background flex flex-col overflow-x-hidden relative font-sans selection:bg-blue-500/30">
+    <div className="min-h-screen bg-background flex flex-col relative font-sans selection:bg-blue-500/30">
       {/* Dynamic Background Gradients */}
-      <div className="absolute top-0 left-[-10%] w-[40%] h-[500px] bg-blue-500/20 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-pulse" />
-      <div className="absolute top-[20%] right-[-10%] w-[40%] h-[500px] bg-purple-500/20 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-pulse delay-700" />
-      <div className="absolute bottom-[-10%] left-[20%] w-[50%] h-[500px] bg-indigo-500/20 rounded-full mix-blend-multiply filter blur-[120px] opacity-60 animate-pulse delay-1000" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-0 left-[-10%] w-[40%] h-[500px] bg-blue-500/20 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-pulse" />
+        <div className="absolute top-[20%] right-[-10%] w-[40%] h-[500px] bg-purple-500/20 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-pulse delay-700" />
+        <div className="absolute bottom-[-10%] left-[20%] w-[50%] h-[500px] bg-indigo-500/20 rounded-full mix-blend-multiply filter blur-[120px] opacity-60 animate-pulse delay-1000" />
+      </div>
 
       {/* Navbar */}
       <motion.header 
@@ -342,7 +344,7 @@ export default function LandingPage() {
       </section>
 
       {/* Enhanced Footer with robust sections */}
-      <footer className="relative z-10 bg-muted/40 border-t border-border pt-20 pb-4 mt-auto">
+      <footer className="relative z-10 bg-muted/40 border-t border-border pt-20">
         <div className="container mx-auto px-6 max-w-7xl">
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
@@ -417,7 +419,7 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="pt-8 pb-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm font-medium text-muted-foreground text-center md:text-left">
               &copy; {new Date().getFullYear()} Vardhmaan Online Services. All rights reserved.
             </p>
