@@ -1,0 +1,94 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard,
+  Users,
+  FileText,
+  CreditCard,
+  Settings,
+  Briefcase,
+  Layers,
+  Receipt,
+  BarChart2,
+} from "lucide-react";
+import { useSettingsStore } from "@/store/settingsStore";
+import { useAuthStore } from "@/store/authStore";
+import { cn } from "@/lib/utils";
+
+const allNavItems = [
+  { name: "Dashboard",        href: "/dashboard",  icon: LayoutDashboard, alwaysShow: true },
+  { name: "Customers",        href: "/customers",  icon: Users,           alwaysShow: true },
+  { name: "Gov Services",     href: "/services",   icon: FileText,        alwaysShow: true },
+  { name: "Accounting",       href: "/accounting", icon: CreditCard,      alwaysShow: true },
+  { name: "Billing",          href: "/billing",    icon: Receipt,         alwaysShow: true },
+  { name: "Employees",        href: "/employees",  icon: Briefcase,       alwaysShow: true },
+  { name: "Task Management",  href: "/tasks",      icon: Layers,          alwaysShow: false, settingKey: "taskManagementEnabled" },
+  { name: "Reports",          href: "/reports",    icon: BarChart2,       alwaysShow: true },
+  { name: "Settings",         href: "/settings",   icon: Settings,        alwaysShow: true },
+];
+
+export function Sidebar() {
+  const pathname = usePathname();
+  const { taskManagementEnabled } = useSettingsStore();
+  const user = useAuthStore((s) => s.user);
+
+  const navItems = allNavItems.filter((item) => {
+    if (item.alwaysShow) return true;
+    if (item.settingKey === "taskManagementEnabled") return taskManagementEnabled;
+    return true;
+  });
+
+  const initials = user?.name
+    ? user.name.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2)
+    : "SA";
+
+  return (
+    <aside className="w-64 border-r bg-background/50 backdrop-blur-xl h-screen sticky top-0 hidden md:flex flex-col">
+      <div className="p-6">
+        <div className="flex items-center gap-2">
+          <div className="h-8 w-8 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow">
+            <Layers className="h-4 w-4 text-white" />
+          </div>
+          <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            Vardhman ERP
+          </h1>
+        </div>
+      </div>
+
+      <nav className="flex-1 px-4 space-y-1 overflow-y-auto">
+        {navItems.map((item) => {
+          const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150",
+                isActive
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              <item.icon className="h-4 w-4 shrink-0" />
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="p-4 border-t">
+        <div className="flex items-center gap-3">
+          <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
+            {initials}
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-medium truncate">{user?.name || "Super Admin"}</p>
+            <p className="text-xs text-muted-foreground truncate">{user?.email || "admin@vardhman.com"}</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
