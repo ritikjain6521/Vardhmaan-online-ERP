@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Search, MoreHorizontal, Edit, Trash2, Eye } from "lucide-react";
 import api from "@/lib/api";
 
@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 export default function CustomersPage() {
+  const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
 
@@ -107,13 +108,30 @@ export default function CustomersPage() {
                         <MoreHorizontal className="h-4 w-4" />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuItem className="cursor-pointer">
-                          <Eye className="mr-2 h-4 w-4" /> View Details
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="cursor-pointer">
-                          <Edit className="mr-2 h-4 w-4" /> Edit Customer
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="cursor-pointer text-red-600">
+                        <Link href={`/customers/${customer._id}`}>
+                          <DropdownMenuItem className="cursor-pointer">
+                            <Eye className="mr-2 h-4 w-4" /> View Details
+                          </DropdownMenuItem>
+                        </Link>
+                        <Link href={`/customers/${customer._id}/edit`}>
+                          <DropdownMenuItem className="cursor-pointer">
+                            <Edit className="mr-2 h-4 w-4" /> Edit Customer
+                          </DropdownMenuItem>
+                        </Link>
+                        <DropdownMenuItem 
+                          className="cursor-pointer text-red-600"
+                          onClick={async () => {
+                            if (window.confirm("Are you sure you want to delete this customer?")) {
+                              try {
+                                await api.delete(`/customers/${customer._id}`);
+                                queryClient.invalidateQueries({ queryKey: ["customers"] });
+                              } catch (error) {
+                                console.error("Failed to delete customer", error);
+                                alert("Failed to delete customer.");
+                              }
+                            }
+                          }}
+                        >
                           <Trash2 className="mr-2 h-4 w-4" /> Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>

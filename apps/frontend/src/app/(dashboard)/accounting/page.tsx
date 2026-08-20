@@ -33,10 +33,12 @@ export default function AccountingDashboard() {
               View Ledger
             </Button>
           </Link>
-          <Button className="flex items-center gap-2">
-            <Plus className="h-4 w-4" />
-            Add Transaction
-          </Button>
+          <Link href="/accounting/new">
+            <Button className="flex items-center gap-2">
+              <Plus className="h-4 w-4" />
+              Add Transaction
+            </Button>
+          </Link>
         </div>
       </div>
 
