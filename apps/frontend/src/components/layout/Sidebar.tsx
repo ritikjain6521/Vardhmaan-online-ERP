@@ -15,10 +15,12 @@ import {
   BarChart2,
   BookOpen,
   Banknote,
+  Menu
 } from "lucide-react";
 import { useSettingsStore } from "@/store/settingsStore";
 import { useAuthStore } from "@/store/authStore";
 import { cn } from "@/lib/utils";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const allNavItems = [
   { name: "Dashboard",        href: "/dashboard",  icon: LayoutDashboard, alwaysShow: true },
@@ -34,7 +36,7 @@ const allNavItems = [
   { name: "Settings",         href: "/settings",   icon: Settings,        alwaysShow: true },
 ];
 
-export function Sidebar() {
+function SidebarContent() {
   const pathname = usePathname();
   const { taskManagementEnabled } = useSettingsStore();
   const user = useAuthStore((s) => s.user);
@@ -50,13 +52,13 @@ export function Sidebar() {
     : "SA";
 
   return (
-    <aside className="w-64 border-r bg-background/50 backdrop-blur-xl h-screen sticky top-0 hidden md:flex flex-col">
+    <>
       <div className="p-6">
         <div className="flex items-center gap-2">
-          <div className="h-10 w-10 relative overflow-hidden rounded-md bg-white shadow p-1">
+          <div className="h-10 w-10 relative overflow-hidden rounded-md bg-white shadow p-1 shrink-0">
             <Image src="/logo.jpg" alt="Vardhman Logo" fill className="object-contain" />
           </div>
-          <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+          <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent truncate">
             Vardhman ERP
           </h1>
         </div>
@@ -103,6 +105,27 @@ export function Sidebar() {
           Logout
         </button>
       </div>
+    </>
+  );
+}
+
+export function Sidebar() {
+  return (
+    <aside className="w-64 border-r bg-background/50 backdrop-blur-xl h-screen sticky top-0 hidden md:flex flex-col shrink-0">
+      <SidebarContent />
     </aside>
+  );
+}
+
+export function MobileSidebar() {
+  return (
+    <Sheet>
+      <SheetTrigger className="md:hidden p-2 rounded-md hover:bg-muted transition-colors mr-2 flex items-center justify-center">
+        <Menu className="h-5 w-5" />
+      </SheetTrigger>
+      <SheetContent side="left" className="p-0 w-64 flex flex-col">
+        <SidebarContent />
+      </SheetContent>
+    </Sheet>
   );
 }
