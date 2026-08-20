@@ -65,7 +65,7 @@ export default function NewBorrowPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="customer">Customer</Label>
-              <Select onValueChange={(val) => setFormData({...formData, customer: val})} required>
+              <Select onValueChange={(val: string | null) => setFormData({...formData, customer: val ?? ""})}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select a customer" />
                 </SelectTrigger>
