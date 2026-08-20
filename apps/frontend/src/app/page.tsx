@@ -9,6 +9,7 @@ import {
   Mail, Phone, MapPin
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -40,11 +41,11 @@ export default function LandingPage() {
       >
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer group" onClick={() => window.scrollTo(0,0)}>
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">
-              <Layers className="h-5 w-5 text-white" />
+            <div className="h-12 w-12 relative overflow-hidden rounded-md group-hover:scale-105 transition-transform bg-white p-1">
+              <Image src="/logo.jpg" alt="Vardhman Logo" fill className="object-contain" />
             </div>
             <span className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Vardhmaan
+              Vardhman
             </span>
           </div>
           <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-muted-foreground">
@@ -348,11 +349,11 @@ export default function LandingPage() {
             {/* Brand Column */}
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md">
-                  <Layers className="h-5 w-5 text-white" />
+                <div className="h-12 w-12 relative overflow-hidden rounded-md bg-white shadow-md p-1">
+                  <Image src="/logo.jpg" alt="Vardhman Logo" fill className="object-contain" />
                 </div>
                 <span className="font-extrabold text-xl tracking-tight text-foreground">
-                  Vardhmaan
+                  Vardhman
                 </span>
               </div>
               <p className="text-muted-foreground leading-relaxed font-medium text-sm">

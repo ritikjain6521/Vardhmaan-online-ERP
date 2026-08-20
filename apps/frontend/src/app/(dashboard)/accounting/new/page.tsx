@@ -32,8 +32,8 @@ const transactionSchema = z.object({
   category: z.string().min(2, "Category is required"),
   amount: z.coerce.number().min(0.01, "Amount must be greater than 0"),
   paymentMode: z.enum(["Cash", "Bank", "Wallet", "Debit", "Credit"]),
-  reference: z.string().optional(),
-  remarks: z.string().optional(),
+  reference: z.string().optional().default(""),
+  remarks: z.string().optional().default(""),
   date: z.string().min(1, "Date is required"),
 });
 

@@ -173,12 +173,17 @@ export default function BillingPage() {
         {/* Invoice Preview */}
         <div className="bg-white text-black p-8 rounded-lg shadow-lg" ref={componentRef}>
           <div className="flex justify-between border-b pb-4 mb-4">
-            <div>
-              <h1 className="text-3xl font-bold text-blue-800">VARDHMAN</h1>
-              <p className="text-sm font-semibold">Online Services</p>
-              <p className="text-xs text-gray-500 mt-2">123 Main Street, MP, India</p>
-              <p className="text-xs text-gray-500">Phone: +91 98765 43210</p>
+            <div className="flex items-start gap-4">
+              <div className="w-24 h-24 relative shrink-0">
+                <img src="/logo.jpg" alt="Vardhman Logo" className="w-full h-full object-contain" />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold text-blue-800">VARDHMAN</h1>
+                <p className="text-sm font-semibold">Online Services</p>
+                <p className="text-xs text-gray-500 mt-2">123 Main Street, MP, India</p>
+                <p className="text-xs text-gray-500">Phone: +91 98765 43210</p>
               {invoiceType === "GST" && <p className="text-xs text-gray-500">GSTIN: 23ABCDE1234F1Z5</p>}
+              </div>
             </div>
             <div className="text-right">
               <h2 className="text-2xl font-semibold text-gray-700">{invoiceType === "GST" ? "TAX INVOICE" : "RECEIPT"}</h2>
