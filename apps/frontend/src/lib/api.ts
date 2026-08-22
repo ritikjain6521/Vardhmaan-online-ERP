@@ -1,8 +1,13 @@
 import axios from 'axios';
 import { useAuthStore } from '@/store/authStore';
 
+const isProduction = process.env.NODE_ENV === 'production';
+const defaultBaseURL = isProduction 
+  ? 'https://vardhmaan-online-erp-backend.vercel.app/api' 
+  : 'http://localhost:5000/api';
+
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || defaultBaseURL,
 });
 
 api.interceptors.request.use((config) => {
