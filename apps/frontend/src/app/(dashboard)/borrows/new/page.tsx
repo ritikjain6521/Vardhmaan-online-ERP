@@ -22,8 +22,8 @@ export default function NewBorrowPage() {
   useEffect(() => {
     const fetchCustomers = async () => {
       try {
-        const res = await api.get("/customers");
-        setCustomers(res.data);
+        const res = await api.get("/customers?limit=100");
+        setCustomers(res.data.customers || []);
       } catch (error) {
         console.error("Error fetching customers", error);
       }
